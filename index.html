@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client Email Writer — AI Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Client Email Writer</h1>
+      <button id="darkToggle" class="dark-toggle">🌙</button>
+      <p class="lead">Generate professional emails or replies in seconds. Powered by AI.</p>
+    </header>
+
+    <section class="card">
+      <form id="emailForm" autocomplete="off">
+        <div class="field">
+          <label for="tone">Tone</label>
+          <select id="tone" name="tone">
+            <option value="professional" selected>Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="formal">Formal</option>
+            <option value="concise">Concise</option>
+            <option value="persuasive">Persuasive / Sales</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="purpose">Purpose (one sentence)</label>
+          <input id="purpose" name="purpose" placeholder="e.g., Schedule a product demo next week" />
+        </div>
+
+        <div class="field">
+          <label for="audience">Audience / Recipient Info</label>
+          <input id="audience" name="audience" placeholder="e.g., CTO of a fintech startup" />
+        </div>
+
+        <div class="field">
+          <label for="details">Key details / constraints</label>
+          <textarea id="details" name="details" placeholder="Include dates, offers, or important notes" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="replyEmail">Reply to an Email (paste here)</label>
+          <textarea id="replyEmail" name="replyEmail" placeholder="Paste customer's email if you want to generate a reply" rows="4"></textarea>
+        </div>
+
+        <div class="field small">
+          <label for="length">Desired length</label>
+          <select id="length" name="length">
+            <option value="short">Short (3–5 lines)</option>
+            <option value="medium" selected>Medium (1 paragraph)</option>
+            <option value="long">Long (detailed)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" type="submit">Generate Email</button>
+          <button id="clearBtn" type="button" class="alt">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <div class="resultHeader">
+        <h2>Generated Email</h2>
+        <div class="resultActions">
+          <button id="copyBtn">Copy</button>
+          <button id="downloadBtn" class="alt">Download</button>
+          <button id="regenerateBtn" class="ghost">Regenerate</button>
+        </div>
+      </div>
+      <pre id="output" class="output" aria-live="polite"></pre>
+    </section>
+
+    <footer class="footer">
+      <small>Built for GitHub Pages. ⚠️ If API key is inside script.js, it’s public.</small>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
